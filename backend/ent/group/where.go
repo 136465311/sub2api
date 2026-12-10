@@ -260,6 +260,11 @@ func ClaudeCodeOnly(v bool) predicate.Group {
 	return predicate.Group(sql.FieldEQ(FieldClaudeCodeOnly, v))
 }
 
+// MinClaudeCodeVersion applies equality check predicate on the "min_claude_code_version" field. It's identical to MinClaudeCodeVersionEQ.
+func MinClaudeCodeVersion(v string) predicate.Group {
+	return predicate.Group(sql.FieldEQ(FieldMinClaudeCodeVersion, v))
+}
+
 // FallbackGroupID applies equality check predicate on the "fallback_group_id" field. It's identical to FallbackGroupIDEQ.
 func FallbackGroupID(v int64) predicate.Group {
 	return predicate.Group(sql.FieldEQ(FieldFallbackGroupID, v))
@@ -2113,6 +2118,71 @@ func ClaudeCodeOnlyEQ(v bool) predicate.Group {
 // ClaudeCodeOnlyNEQ applies the NEQ predicate on the "claude_code_only" field.
 func ClaudeCodeOnlyNEQ(v bool) predicate.Group {
 	return predicate.Group(sql.FieldNEQ(FieldClaudeCodeOnly, v))
+}
+
+// MinClaudeCodeVersionEQ applies the EQ predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionEQ(v string) predicate.Group {
+	return predicate.Group(sql.FieldEQ(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionNEQ applies the NEQ predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionNEQ(v string) predicate.Group {
+	return predicate.Group(sql.FieldNEQ(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionIn applies the In predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionIn(vs ...string) predicate.Group {
+	return predicate.Group(sql.FieldIn(FieldMinClaudeCodeVersion, vs...))
+}
+
+// MinClaudeCodeVersionNotIn applies the NotIn predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionNotIn(vs ...string) predicate.Group {
+	return predicate.Group(sql.FieldNotIn(FieldMinClaudeCodeVersion, vs...))
+}
+
+// MinClaudeCodeVersionGT applies the GT predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionGT(v string) predicate.Group {
+	return predicate.Group(sql.FieldGT(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionGTE applies the GTE predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionGTE(v string) predicate.Group {
+	return predicate.Group(sql.FieldGTE(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionLT applies the LT predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionLT(v string) predicate.Group {
+	return predicate.Group(sql.FieldLT(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionLTE applies the LTE predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionLTE(v string) predicate.Group {
+	return predicate.Group(sql.FieldLTE(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionContains applies the Contains predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionContains(v string) predicate.Group {
+	return predicate.Group(sql.FieldContains(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionHasPrefix applies the HasPrefix predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionHasPrefix(v string) predicate.Group {
+	return predicate.Group(sql.FieldHasPrefix(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionHasSuffix applies the HasSuffix predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionHasSuffix(v string) predicate.Group {
+	return predicate.Group(sql.FieldHasSuffix(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionEqualFold applies the EqualFold predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionEqualFold(v string) predicate.Group {
+	return predicate.Group(sql.FieldEqualFold(FieldMinClaudeCodeVersion, v))
+}
+
+// MinClaudeCodeVersionContainsFold applies the ContainsFold predicate on the "min_claude_code_version" field.
+func MinClaudeCodeVersionContainsFold(v string) predicate.Group {
+	return predicate.Group(sql.FieldContainsFold(FieldMinClaudeCodeVersion, v))
 }
 
 // FallbackGroupIDEQ applies the EQ predicate on the "fallback_group_id" field.

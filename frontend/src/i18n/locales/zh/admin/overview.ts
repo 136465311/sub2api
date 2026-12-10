@@ -1241,7 +1241,9 @@ export default {
         disabled: '允许所有客户端',
         fallbackGroup: '降级分组',
         fallbackHint: '非 Claude Code 请求将使用此分组，留空则直接拒绝',
-        noFallback: '不降级（直接拒绝）'
+        noFallback: '不降级（直接拒绝）',
+        minVersion: '最低 Claude Code 版本',
+        minVersionHint: '只限制使用此分组的 Claude Code 客户端；留空不限制，例如 2.1.199。'
       },
       openaiMessages: {
         title: 'OpenAI Messages 调度配置',

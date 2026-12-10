@@ -473,7 +473,7 @@ export default {
       },
       claudeCode: {
         title: 'Claude Code Settings',
-        description: 'Control Claude Code client access requirements',
+        description: 'Set minimum versions per group; the maximum version here remains a global restriction.',
         minVersion: 'Minimum Version',
         minVersionPlaceholder: 'e.g. 2.1.63',
         minVersionHint:

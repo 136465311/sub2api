@@ -468,7 +468,7 @@ export default {
       },
       claudeCode: {
         title: 'Claude Code 设置',
-        description: '控制 Claude Code 客户端访问要求',
+        description: '最低版本仅在分组设置中单独配置；此处的最高版本仍是全局限制。',
         minVersion: '最低版本号',
         minVersionPlaceholder: '例如 2.1.63',
         minVersionHint: '拒绝低于此版本的 Claude Code 客户端请求（semver 格式）。留空则不检查版本。',

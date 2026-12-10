@@ -207,6 +207,9 @@ func (Group) Fields() []ent.Field {
 		field.Bool("claude_code_only").
 			Default(false).
 			Comment("是否仅允许 Claude Code 客户端"),
+		field.String("min_claude_code_version").
+			Default("").
+			Comment("该分组允许使用的最低 Claude Code 客户端版本；空值表示不限制"),
 		field.Int64("fallback_group_id").
 			Optional().
 			Nillable().

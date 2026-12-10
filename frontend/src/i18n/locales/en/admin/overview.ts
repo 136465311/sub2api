@@ -1243,7 +1243,9 @@ export default {
         disabled: 'Allow All Clients',
         fallbackGroup: 'Fallback Group',
         fallbackHint: 'Non-Claude Code requests will use this group. Leave empty to reject directly.',
-        noFallback: 'No Fallback (Reject)'
+        noFallback: 'No Fallback (Reject)',
+        minVersion: 'Minimum Claude Code version',
+        minVersionHint: 'Applies only to Claude Code clients using this group; leave empty for no minimum (e.g. 2.1.199).'
       },
       openaiMessages: {
         title: 'OpenAI Messages Dispatch',

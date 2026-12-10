@@ -614,6 +614,20 @@ func (_c *GroupCreate) SetNillableClaudeCodeOnly(v *bool) *GroupCreate {
 	return _c
 }
 
+// SetMinClaudeCodeVersion sets the "min_claude_code_version" field.
+func (_c *GroupCreate) SetMinClaudeCodeVersion(v string) *GroupCreate {
+	_c.mutation.SetMinClaudeCodeVersion(v)
+	return _c
+}
+
+// SetNillableMinClaudeCodeVersion sets the "min_claude_code_version" field if the given value is not nil.
+func (_c *GroupCreate) SetNillableMinClaudeCodeVersion(v *string) *GroupCreate {
+	if v != nil {
+		_c.SetMinClaudeCodeVersion(*v)
+	}
+	return _c
+}
+
 // SetFallbackGroupID sets the "fallback_group_id" field.
 func (_c *GroupCreate) SetFallbackGroupID(v int64) *GroupCreate {
 	_c.mutation.SetFallbackGroupID(v)
@@ -1169,6 +1183,10 @@ func (_c *GroupCreate) defaults() error {
 		v := group.DefaultClaudeCodeOnly
 		_c.mutation.SetClaudeCodeOnly(v)
 	}
+	if _, ok := _c.mutation.MinClaudeCodeVersion(); !ok {
+		v := group.DefaultMinClaudeCodeVersion
+		_c.mutation.SetMinClaudeCodeVersion(v)
+	}
 	if _, ok := _c.mutation.ModelRoutingEnabled(); !ok {
 		v := group.DefaultModelRoutingEnabled
 		_c.mutation.SetModelRoutingEnabled(v)
@@ -1391,6 +1409,9 @@ func (_c *GroupCreate) check() error {
 	}
 	if _, ok := _c.mutation.ClaudeCodeOnly(); !ok {
 		return &ValidationError{Name: "claude_code_only", err: errors.New(`ent: missing required field "Group.claude_code_only"`)}
+	}
+	if _, ok := _c.mutation.MinClaudeCodeVersion(); !ok {
+		return &ValidationError{Name: "min_claude_code_version", err: errors.New(`ent: missing required field "Group.min_claude_code_version"`)}
 	}
 	if _, ok := _c.mutation.ModelRoutingEnabled(); !ok {
 		return &ValidationError{Name: "model_routing_enabled", err: errors.New(`ent: missing required field "Group.model_routing_enabled"`)}
@@ -1675,6 +1696,10 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.ClaudeCodeOnly(); ok {
 		_spec.SetField(group.FieldClaudeCodeOnly, field.TypeBool, value)
 		_node.ClaudeCodeOnly = value
+	}
+	if value, ok := _c.mutation.MinClaudeCodeVersion(); ok {
+		_spec.SetField(group.FieldMinClaudeCodeVersion, field.TypeString, value)
+		_node.MinClaudeCodeVersion = value
 	}
 	if value, ok := _c.mutation.FallbackGroupID(); ok {
 		_spec.SetField(group.FieldFallbackGroupID, field.TypeInt64, value)
@@ -2667,6 +2692,18 @@ func (u *GroupUpsert) SetClaudeCodeOnly(v bool) *GroupUpsert {
 // UpdateClaudeCodeOnly sets the "claude_code_only" field to the value that was provided on create.
 func (u *GroupUpsert) UpdateClaudeCodeOnly() *GroupUpsert {
 	u.SetExcluded(group.FieldClaudeCodeOnly)
+	return u
+}
+
+// SetMinClaudeCodeVersion sets the "min_claude_code_version" field.
+func (u *GroupUpsert) SetMinClaudeCodeVersion(v string) *GroupUpsert {
+	u.Set(group.FieldMinClaudeCodeVersion, v)
+	return u
+}
+
+// UpdateMinClaudeCodeVersion sets the "min_claude_code_version" field to the value that was provided on create.
+func (u *GroupUpsert) UpdateMinClaudeCodeVersion() *GroupUpsert {
+	u.SetExcluded(group.FieldMinClaudeCodeVersion)
 	return u
 }
 
@@ -3930,6 +3967,20 @@ func (u *GroupUpsertOne) SetClaudeCodeOnly(v bool) *GroupUpsertOne {
 func (u *GroupUpsertOne) UpdateClaudeCodeOnly() *GroupUpsertOne {
 	return u.Update(func(s *GroupUpsert) {
 		s.UpdateClaudeCodeOnly()
+	})
+}
+
+// SetMinClaudeCodeVersion sets the "min_claude_code_version" field.
+func (u *GroupUpsertOne) SetMinClaudeCodeVersion(v string) *GroupUpsertOne {
+	return u.Update(func(s *GroupUpsert) {
+		s.SetMinClaudeCodeVersion(v)
+	})
+}
+
+// UpdateMinClaudeCodeVersion sets the "min_claude_code_version" field to the value that was provided on create.
+func (u *GroupUpsertOne) UpdateMinClaudeCodeVersion() *GroupUpsertOne {
+	return u.Update(func(s *GroupUpsert) {
+		s.UpdateMinClaudeCodeVersion()
 	})
 }
 
@@ -5418,6 +5469,20 @@ func (u *GroupUpsertBulk) SetClaudeCodeOnly(v bool) *GroupUpsertBulk {
 func (u *GroupUpsertBulk) UpdateClaudeCodeOnly() *GroupUpsertBulk {
 	return u.Update(func(s *GroupUpsert) {
 		s.UpdateClaudeCodeOnly()
+	})
+}
+
+// SetMinClaudeCodeVersion sets the "min_claude_code_version" field.
+func (u *GroupUpsertBulk) SetMinClaudeCodeVersion(v string) *GroupUpsertBulk {
+	return u.Update(func(s *GroupUpsert) {
+		s.SetMinClaudeCodeVersion(v)
+	})
+}
+
+// UpdateMinClaudeCodeVersion sets the "min_claude_code_version" field to the value that was provided on create.
+func (u *GroupUpsertBulk) UpdateMinClaudeCodeVersion() *GroupUpsertBulk {
+	return u.Update(func(s *GroupUpsert) {
+		s.UpdateMinClaudeCodeVersion()
 	})
 }
 

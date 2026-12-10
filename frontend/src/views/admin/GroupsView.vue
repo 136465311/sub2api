@@ -1381,6 +1381,11 @@
               }}
             </span>
           </div>
+          <div class="mt-3 max-w-xs">
+            <label class="input-label">{{ t("admin.groups.claudeCode.minVersion") }}</label>
+            <input v-model="createForm.min_claude_code_version" class="input font-mono text-sm" type="text" placeholder="2.1.199" />
+            <p class="input-hint">{{ t("admin.groups.claudeCode.minVersionHint") }}</p>
+          </div>
           <!-- 降级分组选择（仅当启用 claude_code_only 时显示） -->
           <div v-if="createForm.claude_code_only" class="mt-3">
             <label class="input-label">{{
@@ -2976,6 +2981,11 @@
                   : t("admin.groups.claudeCode.disabled")
               }}
             </span>
+          </div>
+          <div class="mt-3 max-w-xs">
+            <label class="input-label">{{ t("admin.groups.claudeCode.minVersion") }}</label>
+            <input v-model="editForm.min_claude_code_version" class="input font-mono text-sm" type="text" placeholder="2.1.199" />
+            <p class="input-hint">{{ t("admin.groups.claudeCode.minVersionHint") }}</p>
           </div>
           <!-- 降级分组选择（仅当启用 claude_code_only 时显示） -->
           <div v-if="editForm.claude_code_only" class="mt-3">
@@ -4924,6 +4934,7 @@ const createForm = reactive({
   profit_safety_buffer_percent: 0,
   // Claude Code 客户端限制（仅 anthropic 平台使用）
   claude_code_only: false,
+  min_claude_code_version: "",
   fallback_group_id: null as number | null,
   fallback_group_id_on_invalid_request: null as number | null,
   // OpenAI Messages 调度配置（仅 openai 平台使用）
@@ -5292,6 +5303,7 @@ const editForm = reactive({
   profit_safety_buffer_percent: 0,
   // Claude Code 客户端限制（仅 anthropic 平台使用）
   claude_code_only: false,
+  min_claude_code_version: "",
   fallback_group_id: null as number | null,
   fallback_group_id_on_invalid_request: null as number | null,
   // OpenAI Messages 调度配置（仅 openai 平台使用）
@@ -5763,6 +5775,7 @@ const closeCreateModal = () => {
   createForm.profit_min_margin_percent = 0;
   createForm.profit_safety_buffer_percent = 0;
   createForm.claude_code_only = false;
+  createForm.min_claude_code_version = "";
   createForm.fallback_group_id = null;
   createForm.fallback_group_id_on_invalid_request = null;
   resetMessagesDispatchFormState(createForm);
@@ -6067,6 +6080,7 @@ const handleEdit = async (group: AdminGroup) => {
     group.profit_safety_buffer ?? 0,
   );
   editForm.claude_code_only = group.claude_code_only || false;
+  editForm.min_claude_code_version = group.min_claude_code_version || "";
   editForm.fallback_group_id = group.fallback_group_id;
   editForm.fallback_group_id_on_invalid_request =
     group.fallback_group_id_on_invalid_request;

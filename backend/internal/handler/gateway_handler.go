@@ -212,7 +212,7 @@ func (h *GatewayHandler) Messages(c *gin.Context) {
 	isClaudeCodeClient := service.IsClaudeCodeClient(c.Request.Context())
 
 	// 版本检查：仅对 Claude Code 客户端，拒绝低于最低版本的请求
-	if !h.checkClaudeCodeVersion(c) {
+	if !h.checkClaudeCodeVersion(c, apiKey.Group) {
 		return
 	}
 
@@ -2330,7 +2330,7 @@ func gatewayForwardErrorAlreadyCommunicated(c *gin.Context, writerSizeBeforeForw
 
 // checkClaudeCodeVersion 检查 Claude Code 客户端版本是否满足版本要求
 // 仅对已识别的 Claude Code 客户端执行，count_tokens 路径除外
-func (h *GatewayHandler) checkClaudeCodeVersion(c *gin.Context) bool {
+func (h *GatewayHandler) checkClaudeCodeVersion(c *gin.Context, group *service.Group) bool {
 	ctx := c.Request.Context()
 	if !service.IsClaudeCodeClient(ctx) {
 		return true
@@ -2341,7 +2341,12 @@ func (h *GatewayHandler) checkClaudeCodeVersion(c *gin.Context) bool {
 		return true
 	}
 
-	minVersion, maxVersion := h.settingService.GetClaudeCodeVersionBounds(ctx)
+	// 最低版本是分组级策略，避免全局门槛误伤其他客户。最高版本保留既有全局设置。
+	minVersion := ""
+	if group != nil {
+		minVersion = strings.TrimSpace(group.MinClaudeCodeVersion)
+	}
+	_, maxVersion := h.settingService.GetClaudeCodeVersionBounds(ctx)
 	if minVersion == "" && maxVersion == "" {
 		return true // 未设置，不检查
 	}
@@ -2353,7 +2358,7 @@ func (h *GatewayHandler) checkClaudeCodeVersion(c *gin.Context) bool {
 		return false
 	}
 
-	if minVersion != "" && service.CompareVersions(clientVersion, minVersion) < 0 {
+	if isClaudeCodeVersionBelowGroupMinimum(clientVersion, group) {
 		h.errorResponse(c, http.StatusBadRequest, "invalid_request_error",
 			fmt.Sprintf("Your Claude Code version (%s) is below the minimum required version (%s). Please update: npm update -g @anthropic-ai/claude-code",
 				clientVersion, minVersion))
@@ -2370,6 +2375,13 @@ func (h *GatewayHandler) checkClaudeCodeVersion(c *gin.Context) bool {
 	}
 
 	return true
+}
+
+func isClaudeCodeVersionBelowGroupMinimum(clientVersion string, group *service.Group) bool {
+	if group == nil || strings.TrimSpace(group.MinClaudeCodeVersion) == "" || clientVersion == "" {
+		return false
+	}
+	return service.CompareVersions(clientVersion, strings.TrimSpace(group.MinClaudeCodeVersion)) < 0
 }
 
 // errorResponse 返回Claude API格式的错误响应
